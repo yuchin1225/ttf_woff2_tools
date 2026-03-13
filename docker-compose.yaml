@@ -1,0 +1,15 @@
+services:
+  fonttools:
+    image: python:3.12-slim
+    working_dir: /fonts
+    volumes:
+      - ./fonts:/fonts
+    command: >
+      sh -c "
+      pip install --no-cache-dir --root-user-action=ignore fonttools brotli &&
+      for f in /fonts/*.ttf; do
+        [ -e \"$$f\" ] || continue;
+        echo converting $$f;
+        fonttools ttLib.woff2 compress \"$$f\";
+      done
+      "
